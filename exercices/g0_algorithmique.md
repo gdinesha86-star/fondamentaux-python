@@ -33,6 +33,111 @@ SI il n'y a plus de sachet, ALORS arrêter et acheter une nouvelle boite,
 SINON continuer l'algorithme.
 
 
+## 2. Entrées, traitement, sorties
+
+| Entrées | Traitement | Sorties |
+| --- | --- | --- |
+| Prix hors taxe | Multiplication par la TVA | Prix avec TVA |
+| Toutes les ventes de la semaine | Tri des produits suivant la quantité vendue | Produit le plus vendu |
+| Liste des magasins, objectifs du mois, chiffres réels | Comparaison objectif du mois avec chiffre réel | Atteinte de l'objectif ou non |
+
+**Question de réflexion : dans le besoin n°2, de quelle information avez-vous besoin pour chaque vente ?**
+Pour chaque vente, j'ai besoin de la quantité de produit vendu, pas seulement du nombre de ventes.
+Problème dans les données réelles : il peut y avoir plusieurs produits différents dans chaque commande, et beaucoup de données à traiter (par exemple 1 million de commandes par semaine).
+
+## 3. Écrire vos premiers pseudo-codes
+
+### 1 : Le prix TTC (TVA 5,5 %)
+Entrée : prix_HT
+Traitement : multiplier par 1,055 (5,5% TVA)
+Sortie : prix_TTC
+
+Exemple : 100€ HT -> 100 x 1,055 = 105,50€ TTC
+
+### 2. Le nombre de grandes ventes
+DÉBUT
+  compteur <- 0
+  POUR CHAQUE montant DANS liste FAIRE
+    SI montant > 20 ALORS
+      compteur <- compteur + 1
+    FIN SI
+  FIN POUR
+  AFFICHER compteur
+FIN
+
+### 3. La vente la plus élevée
+DÉBUT
+  maximum <- liste[0]
+  POUR CHAQUE montant DANS liste FAIRE
+    SI montant > maximum ALORS
+      maximum <- montant
+    FIN SI
+  FIN POUR
+  AFFICHER maximum
+FIN
+
+## Traces - Je vérifie à la main
+
+### Trace 1 : TTC avec prix_HT = 100
+| Étape | prix_HT | prix_TTC |
+| --- | --- | --- |
+| DÉBUT | ? | ? |
+| LIRE | 100 | ? |
+| Calcul | 100 | 105,50 |
+| AFFICHER | 100 | 105,50 |
+
+Résultat : 105,50€ TTC
+
+### Trace 2 : Grandes ventes avec liste = [10, 25, 30]
+| montant | montant > 20 ? | compteur |
+| --- | --- | --- |
+| Début | - | 0 |
+| 10 | NON | 0 |
+| 25 | OUI | 1 |
+| 30 | OUI | 2 |
+
+Résultat : 2 grandes ventes
+
+### Trace 3 : Maximum avec liste = [10, 25, 30]
+| montant | montant > maximum ? | maximum |
+| --- | --- | --- |
+| Début | - | 10 (premier élément) |
+| 10 | NON (10 > 10 = NON) | 10 |
+| 25 | OUI | 25 |
+| 30 | OUI | 30 |
+
+Résultat : maximum = 30
+
+## 4. Dessiner un logigramme
+
+À faire : logigramme livraison
+![Logigramme livraison](logigramme.png)
+```
+DÉBUT
+    LIRE montant_commande
+    AFFICHER "Saisir lieu de livraison"
+    LIRE lieu_livraison
+    SI montant_commande >= 60 ALORS
+        livraison ← 0
+    SINON SI lieu_livraison = "Clermont-Ferrand" ALORS
+        livraison ← 3
+    SINON
+        livraison ← 6,50
+    FIN SI
+    AFFICHER montant_commande + livraison
+FIN
+
+```mermaid
+flowchart TD
+    A[Calcul des frais de livraison] --> B{Montant de la commande >= 60 € ?}
+    B -- Oui --> C[Livraison gratuite : 0 €]
+    B -- Non --> D{Habite à Clermont-Ferrand ?}
+    D -- Oui --> E[Livraison : 3 €]
+    D -- Non --> F[Livraison : 6,50 €]
+
+```
+
+ ## 5. Vérifier un algorithme avec un tableau de suivi
 ## Exercice - L'algorithme mystère
 
 ### Algorithme
