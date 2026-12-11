@@ -31,3 +31,31 @@ Non, l'algorithme s'arrête à l'étape 1.
 J'ajouterais une condition au début :
 SI il n'y a plus de sachet, ALORS arrêter et acheter une nouvelle boite,
 SINON continuer l'algorithme.
+
+
+## Exercice - L'algorithme mystère
+
+### Algorithme
+quantites <- [5, 0, 12, 3, 0, 7]
+compteur <- 0
+somme <- 0
+
+### Table de suivi
+
+| Tour | q | compteur | somme |
+| --- | --- | --- | --- |
+| Init | - | 0 | 0 |
+| 1 | 5 | 1 | 5 |
+| 2 | 0 | 1 | 5 |
+| 3 | 12 | 2 | 17 |
+| 4 | 3 | 3 | 20 |
+| 5 | 0 | 3 | 20 |
+| 6 | 7 | 4 | 27 |
+
+**Valeur affichée :** 27 / 4 = 6.75
+
+**Ce que ça calcule :** La moyenne des quantités en ignorant les zéros.
+
+**Pourquoi SI q > 0 est important :** Un 0 veut dire "pas de vente / donnée manquante". Si on l'inclut, la moyenne est fausse : 27 / 6 = 4.5 au lieu de 6.75.
+
+**Si toutes les quantités = 0 :** compteur reste à 0, donc 0 / 0 = erreur division par zéro, le programme plante.
