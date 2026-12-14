@@ -1,3 +1,4 @@
+# Logigramme 5.3 : voir exercices/logigramme_5_3.md
 # --- Application 5.1 ---
 stock = 12
 seuil_alerte = 5
