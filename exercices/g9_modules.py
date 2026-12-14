@@ -24,10 +24,10 @@ from pathlib import Path
 
 # Essaie : donnees/ à la racine, puis exercices/donnes/, puis à côté du script
 candidats = [
-    Path("donnes/catalogue_produits.csv"),
-    Path("exercices/donnes/catalogue_produits.csv"),
-    Path(__file__).parent / "donnes" / "catalogue_produits.csv",
-    Path(__file__).parent.parent / "donnes" / "catalogue_produits.csv",
+    Path("donnees/catalogue_produits.csv"),
+    Path("exercices/donnees/catalogue_produits.csv"),
+    Path(__file__).parent / "donnees" / "catalogue_produits.csv",
+    Path(__file__).parent.parent / "donnees" / "catalogue_produits.csv",
     Path("catalogue_produits.csv"),
 ]
 
