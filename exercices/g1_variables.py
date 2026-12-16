@@ -41,7 +41,7 @@ print(50 // 6)
 print(50 % 6)
 
 # 4. Moyenne des 3 magasins
-print(round((377.50 + 279.10 + 276.50) / 3, 2))
+print(round((377.50 + 279.10 + 276.50) / 3,2))
 
 # % sert à savoir ce qu'il reste, et à tester si un nombre est pair : nombre % 2 == 0
 # Sans parenthèses, Python fait d'abord les divisions, donc le résultat serait faux.
